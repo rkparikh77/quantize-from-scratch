@@ -1,0 +1,104 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "params": 596049920,
+  "eval_tokens": 36928,
+  "baseline": {
+    "ppl": 21.80595915806598,
+    "gb": 1.19209984,
+    "bits_per_weight": 16.0
+  },
+  "runs": {
+    "minmax-8": {
+      "method": "minmax",
+      "bits": 8,
+      "ppl": 21.871296645216894,
+      "ppl_increase_pct": 0.29963133782511253,
+      "gb": 0.63336448,
+      "bits_per_weight": 8.500824628916988,
+      "compression_x": 1.882170342106965,
+      "seconds": 37.39076089859009
+    },
+    "minmax-4": {
+      "method": "minmax",
+      "bits": 4,
+      "ppl": 30.840754020111827,
+      "ppl_increase_pct": 41.4326872601882,
+      "gb": 0.335372288,
+      "bits_per_weight": 4.501264431006048,
+      "compression_x": 3.5545567795989155,
+      "seconds": 33.03519415855408
+    },
+    "minmax-3": {
+      "method": "minmax",
+      "bits": 3,
+      "ppl": 317.45177138727786,
+      "ppl_increase_pct": 1355.8028339232812,
+      "gb": 0.26087424,
+      "bits_per_weight": 3.5013743815283123,
+      "compression_x": 4.569634165489088,
+      "seconds": 33.15928888320923
+    },
+    "search-4": {
+      "method": "search",
+      "bits": 4,
+      "ppl": 29.39101206593277,
+      "ppl_increase_pct": 34.78431218220956,
+      "gb": 0.335372288,
+      "bits_per_weight": 4.501264431006048,
+      "compression_x": 3.5545567795989155,
+      "seconds": 87.97405195236206
+    },
+    "search-3": {
+      "method": "search",
+      "bits": 3,
+      "ppl": 72.47867215553144,
+      "ppl_increase_pct": 232.38011513344378,
+      "gb": 0.26087424,
+      "bits_per_weight": 3.5013743815283123,
+      "compression_x": 4.569634165489088,
+      "seconds": 114.87042307853699
+    },
+    "act-search-4": {
+      "method": "act-search",
+      "bits": 4,
+      "ppl": 25.41687726233159,
+      "ppl_increase_pct": 16.559317928145045,
+      "gb": 0.335372288,
+      "bits_per_weight": 4.501264431006048,
+      "compression_x": 3.5545567795989155,
+      "seconds": 187.95568084716797
+    },
+    "act-search-3": {
+      "method": "act-search",
+      "bits": 3,
+      "ppl": 35.531705808566215,
+      "ppl_increase_pct": 62.94493423107741,
+      "gb": 0.26087424,
+      "bits_per_weight": 3.5013743815283123,
+      "compression_x": 4.569634165489088,
+      "seconds": 220.90200996398926
+    },
+    "gptq-4": {
+      "method": "gptq",
+      "bits": 4,
+      "ppl": 23.374382702751678,
+      "ppl_increase_pct": 7.192637266338919,
+      "gb": 0.335372288,
+      "bits_per_weight": 4.501264431006048,
+      "compression_x": 3.5545567795989155,
+      "seconds": 428.3635869026184,
+      "file_gb": 0.335594376,
+      "ppl_after_reload": 23.374382702751678
+    },
+    "gptq-3": {
+      "method": "gptq",
+      "bits": 3,
+      "ppl": 31.283319484275786,
+      "ppl_increase_pct": 43.46224927558,
+      "gb": 0.26087424,
+      "bits_per_weight": 3.5013743815283123,
+      "compression_x": 4.569634165489088,
+      "seconds": 360.9665148258209
+    }
+  }
+}
