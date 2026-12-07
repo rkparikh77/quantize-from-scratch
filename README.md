@@ -1,10 +1,19 @@
-# quantize-from-scratch
+# quantize-from-scratch: LLM Quantization from Scratch: GPTQ, 3/4/8-bit Weights on Qwen3
+
+**Post-training quantization (PTQ) for large language models implemented from first principles: group-wise integer quantization and GPTQ (second-order, Hessian-aware rounding) applied to Qwen3-0.6B, with perplexity measured at every bit width.**
 
 Shrinks a real LLM (Qwen3-0.6B) to 8, 4 and 3 bits per weight with quantization code written from scratch, then measures how much worse the model got.
 
 ![Perplexity vs bits for four quantization methods](results/qwen3-0.6b.png)
 
 At 4 bits the model file is 3.55x smaller. How much quality that costs depends almost entirely on *how* you round: plain min/max rounding raises perplexity by 41%, my from-scratch GPTQ raises it by 7%.
+
+## Highlights
+
+- **4-bit at 3.55x compression:** GPTQ raises perplexity by only 7%, vs 41% for naive min/max rounding at the same size.
+- **Methods:** min/max, range search and GPTQ at 3, 4 and 8 bits with group-wise scales.
+- **Bit-packed model file:** the packed 4-bit checkpoint reloads to the identical perplexity.
+- **Memory math for on-device / edge inference** spelled out for each format.
 
 ## Results
 
